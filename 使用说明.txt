@@ -1,0 +1,11 @@
+ZecMod 网站归档  2026-12-29
+原站 https://zecmod.run/
+公开项目 https://github.com/cianmanrun/ZecMod
+
+解压后双击 offline/index.html 可浏览首页和 14 个子页面。离线版使用原站预渲染的 HTML，移除了脚本并改为相对链接。行情、图表和动态生成的文件可能为空或显示初始值。外部链接需要联网。
+
+运行原项目
+安装 Node.js 20 或更高版本，在 ZecMod-main 目录中打开终端，执行 node server.mjs
+浏览器打开 http://127.0.0.1:4326/ ，按 Ctrl+C 停止。
+ZecMod-main 是 main 分支的完整文件快照，包含原站构建后的网页、脚本、图片、字体、服务程序和测试。ZecMod-runtime 是 runtime 分支的配置快照。未包含 Git 历史、非公开后台及第三方数据服务。动态数据取决于外部接口可用性，离线配置快照不会自动取代线上配置。
+验证范围为本地 HTTP 响应、原站文件比对和离线链接检查。未逐页验证浏览器渲染与实时行情。

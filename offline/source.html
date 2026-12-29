@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta name="color-scheme" content="dark"/><meta name="theme-color" content="#000000"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="assets/live.css" data-precedence="default"/><title>Source listing · ZecMod</title><link rel="icon" type="image/png" href="assets/ZecMod.png"/><meta property="og:image" content="https://zecmod.run/assets/ZecMod.png"><meta name="twitter:image" content="https://zecmod.run/assets/ZecMod.png"></head><body><!--$--><div class="hdr"><div class="hdr-left"><a class="brand" href="index.html">ZecMod</a></div><nav class="hdr-nav t-nav"><span style="display:flex"><a class="" href="paper.html">paper</a></span><span style="display:flex"><span class="sep">/</span><a class="active active" href="source.html" data-status="active" aria-current="page">source</a></span><span style="display:flex"><span class="sep">/</span><a class="" href="files.html">files</a></span><span style="display:flex"><span class="sep">/</span><a class="" href="zats.html">zats</a></span><span style="display:flex"><span class="sep">/</span><a class="" href="notes.html">notes</a></span><span style="display:flex"><span class="sep">/</span><a class="" href="verify.html">verify</a></span><span class="ticker">$ZECMOD</span><a href="https://x.com/zecmodtech" target="_blank" rel="noreferrer" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a></nav></div><div class="body"><div class="main"><a class="t-crumb" href="paper.html">Computer Science &gt; Cryptography and Security</a><h1 class="t-page">Source listing</h1><div class="sec-head">idl.json</div><pre class="code">{
+  &quot;name&quot;: &quot;ZecMod&quot;,
+  &quot;version&quot;: &quot;0.1.0&quot;,
+  &quot;instructions&quot;: [
+    {
+      &quot;name&quot;: &quot;initialize&quot;,
+      &quot;accounts&quot;: [
+        {
+          &quot;name&quot;: &quot;state&quot;,
+          &quot;isMut&quot;: true,
+          &quot;isSigner&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;mint&quot;,
+          &quot;isMut&quot;: false,
+          &quot;isSigner&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;authority&quot;,
+          &quot;isMut&quot;: true,
+          &quot;isSigner&quot;: true
+        },
+        {
+          &quot;name&quot;: &quot;system_program&quot;,
+          &quot;isMut&quot;: false,
+          &quot;isSigner&quot;: false
+        }
+      ],
+      &quot;args&quot;: [
+        {
+          &quot;name&quot;: &quot;pin&quot;,
+          &quot;type&quot;: &quot;u64&quot;
+        }
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;fill&quot;,
+      &quot;accounts&quot;: [
+        {
+          &quot;name&quot;: &quot;state&quot;,
+          &quot;isMut&quot;: true,
+          &quot;isSigner&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;mint&quot;,
+          &quot;isMut&quot;: true,
+          &quot;isSigner&quot;: false
+        }
+      ],
+      &quot;args&quot;: [
+        {
+          &quot;name&quot;: &quot;amount&quot;,
+          &quot;type&quot;: &quot;u64&quot;
+        },
+        {
+          &quot;name&quot;: &quot;side&quot;,
+          &quot;type&quot;: &quot;u8&quot;
+        }
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;append_header&quot;,
+      &quot;accounts&quot;: [
+        {
+          &quot;name&quot;: &quot;state&quot;,
+          &quot;isMut&quot;: true,
+          &quot;isSigner&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;witness&quot;,
+          &quot;isMut&quot;: false,
+          &quot;isSigner&quot;: true
+        }
+      ],
+      &quot;args&quot;: [
+        {
+          &quot;name&quot;: &quot;header&quot;,
+          &quot;type&quot;: &quot;bytes&quot;
+        }
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;memo&quot;,
+      &quot;accounts&quot;: [
+        {
+          &quot;name&quot;: &quot;state&quot;,
+          &quot;isMut&quot;: true,
+          &quot;isSigner&quot;: false
+        }
+      ],
+      &quot;args&quot;: [
+        {
+          &quot;name&quot;: &quot;weight&quot;,
+          &quot;type&quot;: &quot;u64&quot;
+        },
+        {
+          &quot;name&quot;: &quot;header_index&quot;,
+          &quot;type&quot;: &quot;u32&quot;
+        }
+      ]
+    }
+  ],
+  &quot;accounts&quot;: [
+    {
+      &quot;name&quot;: &quot;State&quot;,
+      &quot;type&quot;: {
+        &quot;kind&quot;: &quot;struct&quot;,
+        &quot;fields&quot;: [
+          {
+            &quot;name&quot;: &quot;discriminator&quot;,
+            &quot;type&quot;: {
+              &quot;array&quot;: [
+                &quot;u8&quot;,
+                8
+              ]
+            }
+          },
+          {
+            &quot;name&quot;: &quot;mint&quot;,
+            &quot;type&quot;: &quot;pubkey&quot;
+          },
+          {
+            &quot;name&quot;: &quot;pin&quot;,
+            &quot;type&quot;: &quot;u64&quot;
+          },
+          {
+            &quot;name&quot;: &quot;supply&quot;,
+            &quot;type&quot;: &quot;u64&quot;
+          },
+          {
+            &quot;name&quot;: &quot;dust&quot;,
+            &quot;type&quot;: &quot;u64&quot;
+          },
+          {
+            &quot;name&quot;: &quot;reserve&quot;,
+            &quot;type&quot;: &quot;u64&quot;
+          },
+          {
+            &quot;name&quot;: &quot;note_count&quot;,
+            &quot;type&quot;: &quot;u64&quot;
+          },
+          {
+            &quot;name&quot;: &quot;nullifier_count&quot;,
+            &quot;type&quot;: &quot;u64&quot;
+          },
+          {
+            &quot;name&quot;: &quot;tree_root&quot;,
+            &quot;type&quot;: {
+              &quot;array&quot;: [
+                &quot;u8&quot;,
+                32
+              ]
+            }
+          },
+          {
+            &quot;name&quot;: &quot;header_tip&quot;,
+            &quot;type&quot;: {
+              &quot;array&quot;: [
+                &quot;u8&quot;,
+                32
+              ]
+            }
+          },
+          {
+            &quot;name&quot;: &quot;header_height&quot;,
+            &quot;type&quot;: &quot;u64&quot;
+          },
+          {
+            &quot;name&quot;: &quot;fill_count&quot;,
+            &quot;type&quot;: &quot;u64&quot;
+          },
+          {
+            &quot;name&quot;: &quot;bump&quot;,
+            &quot;type&quot;: &quot;u8&quot;
+          },
+          {
+            &quot;name&quot;: &quot;reserved&quot;,
+            &quot;type&quot;: {
+              &quot;array&quot;: [
+                &quot;u8&quot;,
+                11
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}</pre></div></div><aside class="side"><div class="side-sec"><div class="row-head"><span class="t-head">Access Paper:</span></div><div class="t-nav"><a href="paper.html">View paper</a><a class="active" href="source.html" data-status="active" aria-current="page">Source listing</a><a href="account.html">Account map</a><a href="files.html">Files</a></div><a class="t-small" href="verify.html">view license</a></div><div class="side-sec"><div class="t-head">Current reading:</div><div class="gap8"></div><span class="t-read"></span><div class="t-small ink3">price × supply, refreshed each second</div><div class="t-small ink3">last tick <span class="mono"></span></div></div><div class="side-sec t-nav"><div class="t-head">Appendices:</div><a href="paper.html">Extended abstract</a><a href="state.html">Live state</a><a href="zats.html">Quantization</a><a href="reserve.html">Reserve</a><a href="memo.html">Memo rule</a><a href="headers.html">Header chain</a><a href="tree.html">Note tree</a><a href="account.html">Account</a><a href="fills.html">Fill log</a><a href="fill.html">One fill</a><a href="files.html">Files</a><a href="verify.html">Verification</a><a href="notes.html">Dev notes</a></div><div class="side-sec t-small"><div class="t-head">Current browse context:</div><div>cs.CR</div><div class="inline"><a href="tree.html">&lt; prev</a> | <a href="zats.html">next &gt;</a></div><div class="inline"><a href="fills.html">new</a> | <a href="fill.html">recent</a> |</div><div>Change to browse by:</div><div class="inline" style="padding-left:16px"><a href="paper.html">cs</a></div><div class="inline" style="padding-left:32px"><a href="headers.html">cs.DC</a></div></div><div class="side-sec t-nav"><div class="t-head">References &amp; Verification</div></div><div class="side-sec"><a class="t-head" href="files.html">Export BibTeX entry</a></div><div class="side-sec"><div class="t-head">Program state:</div><div class="kv"><span class="t-nav">state</span><span class="t-mono v"></span></div><div class="kv"><span class="t-nav">pin</span><span class="t-mono v"></span></div><div class="kv"><span class="t-nav">supply</span><span class="t-mono v"></span></div><div class="kv"><span class="t-nav">zats per unit</span><span class="t-mono v"></span></div><div class="kv"><span class="t-nav">dust</span><span class="t-mono v"></span></div><div class="kv"><span class="t-nav">reserve</span><span class="t-mono v"></span></div><div class="kv"><span class="t-nav">notes</span><span class="t-mono v"></span></div><div class="kv"><span class="t-nav">nullified</span><span class="t-mono v"></span></div></div><div class="side-sec"><div class="t-head">Reads per second:</div><div class="kv"><span class="t-nav">price</span><span class="t-mono v"></span></div><div class="kv"><span class="t-nav">chain</span><span class="t-mono v"></span></div><div class="kv"><span class="t-nav">fills seen</span><span class="t-mono v"></span></div></div></aside><!--/$--></body></html>

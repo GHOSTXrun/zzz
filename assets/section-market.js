@@ -1,6 +1,6 @@
 import { watchMarket } from './market.js';
 
-const { marketMint: mint, marketTest } = document.documentElement.dataset;
+const mint = 'BVLW7v4iiorazpemtb16q2HyH5QcV7pLFpGACMy5pump';
 const pin = 100_000_000;
 const feeRate = 0.0005;
 const route = location.pathname.split('/').pop().replace('.html', '') || 'index';
@@ -75,7 +75,7 @@ async function render() {
   const depth = modelCount == null ? null : buys.length > 1 ? Math.ceil(Math.log2(buys.length)) : buys.length;
 
   if (reading && route !== 'index' && cap != null) {
-    reading.textContent = (marketTest === 'true' ? 'TEST | ' : '') + '$' + format.format(cap);
+    reading.textContent = 'TEST | $' + format.format(cap);
     const tick = reading.parentElement.querySelector('.slot');
     if (tick && current.lastTick) tick.textContent = time(current.lastTick);
   }

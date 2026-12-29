@@ -131,6 +131,10 @@ async function render() {
       rows(tables[i+1], [...side].reverse().map((f,n) => [n,time(f.t),f.tx,f.zats,f.digest]));
     }
   }
+  if (route === 'fill' && fills.length) {
+    const f = fills[0];
+    cells(tables[0], {1:f.tx,2:f.side,3:f.amount,4:q?.supply,5:rate,6:f.zats,7:f.dust,8:f.fee,9:f.digest},2);
+  }
   if (route === 'files') {
     const blocks = Array.from(document.querySelectorAll('pre'));
     for (const block of blocks) {

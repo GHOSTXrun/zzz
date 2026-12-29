@@ -1,6 +1,7 @@
 import { watchMarket } from './market.js';
 
-const mint = document.querySelector('[data-test-mint]').dataset.testMint;
+const { marketMint: mint, marketTest } = document.documentElement.dataset;
+const test = marketTest === 'true';
 const reading = document.querySelector('.t-read');
 const quoteStatus = reading.nextElementSibling;
 const tradeStatus = quoteStatus.nextElementSibling;
@@ -50,7 +51,7 @@ function drawPrices(samples) {
 document.querySelector('.band-chart .t-small').textContent = 'Observed price by minute · USD';
 document.querySelector('.band-q .t-small').textContent = 'Latest sampled trades';
 for (const heading of Array.from(table.parentElement.querySelectorAll('th')).slice(3)) heading.remove();
-reading.textContent = 'TEST · loading';
+reading.textContent = 'Loading market data…';
 quoteStatus.textContent = 'Fetching the Jupiter quote…';
 tradeStatus.textContent = 'Checking for recent DEX trades…';
 
@@ -64,7 +65,7 @@ try {
 function render(patch, cached = false) {
   const quote = patch.priceData;
   if (quote) {
-    reading.textContent = 'TEST · ' + (quote.symbol || 'Solana') + ' · ' + dollars.format(quote.price * quote.supply);
+    reading.textContent = (test ? 'TEST · ' : '') + (quote.symbol || 'Solana') + ' · ' + dollars.format(quote.price * quote.supply);
     quoteStatus.textContent = 'Price $' + quote.price.toPrecision(6) + ' · price × supply via Jupiter' + (cached ? ' · cached' : '');
     setField('Program:', quote.tokenProgram);
     setField('Mint supply:', number.format(Number(quote.amount)));
@@ -74,7 +75,7 @@ function render(patch, cached = false) {
     setField('Report no.:', mint.slice(0,7) + '...' + mint.slice(-8));
   } else if (patch.quoteError) {
     quoteStatus.textContent = cache.quote ? 'Showing cached quote · Jupiter unavailable, retrying' : 'Jupiter quote unavailable · retrying';
-    if (reading.textContent === 'TEST · loading') reading.textContent = 'TEST';
+    if (reading.textContent === 'Loading market data…') reading.textContent = test ? 'TEST' : 'Awaiting quote';
   }
   if (patch.zcash?.height) setField('Headers:', number.format(patch.zcash.height));
   if (patch.candles) drawPrices(patch.candles);

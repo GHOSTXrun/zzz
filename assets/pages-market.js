@@ -69,10 +69,14 @@ function render(patch, cached = false) {
     setField('Program:', quote.tokenProgram);
     setField('Mint supply:', number.format(Number(quote.amount)));
     setField('Decimals:', quote.decimals);
+    setField('Pin:', number.format(100_000_000));
+    if (quote.supply > 0) setField('Zats per unit:', (100_000_000 / quote.supply).toFixed(8));
+    setField('Report no.:', mint.slice(0,7) + '...' + mint.slice(-8));
   } else if (patch.quoteError) {
     quoteStatus.textContent = cache.quote ? 'Showing cached quote · Jupiter unavailable, retrying' : 'Jupiter quote unavailable · retrying';
     if (reading.textContent === 'TEST · loading') reading.textContent = 'TEST';
   }
+  if (patch.zcash?.height) setField('Headers:', number.format(patch.zcash.height));
   if (patch.candles) drawPrices(patch.candles);
   if (patch.fills?.length) {
     table.replaceChildren(...patch.fills.slice(0, 14).map(trade => {

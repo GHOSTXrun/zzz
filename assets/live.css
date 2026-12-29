@@ -218,3 +218,6 @@ body:has(.market-line) .tb td a{overflow-wrap:anywhere}
  .main .tb:has(th:nth-child(5):last-child):has(tr:nth-child(2)) th:nth-child(n+3){min-width:78px}
  .fields.mb12 .t-mono{font-size:clamp(9px,2.65vw,12px)}
 }
+
+.brand:before{width:28px;height:28px;background:#000 url("ZatSwitch.png") center / contain no-repeat}
+.square img{width:100%;height:100%;margin-left:0;object-fit:contain}
